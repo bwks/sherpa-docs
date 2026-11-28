@@ -74,8 +74,9 @@ the release pins, and creates each
 `/opt/sherpa/images/blank_disk/`, before it stops `sherpad`. It never changes a disk that is
 there. Nodes that boot from one, such as Cumulus Linux, Juniper vEvolved, Cisco IOSv, IOSvL2 and
 ISE, MikroTik CHR and Flatcar Linux, fail to start without it. If `qemu-img`, `mkfs.fat`,
-`mkfs.vfat` or `mkfs.ext4` is missing, the script first installs `qemu-utils`, `dosfstools` and `e2fsprogs`; if
-a disk cannot be made, it stops before changing the binaries.
+`mkfs.vfat` or `mkfs.ext4` is missing, the script stops before changing anything and names the
+packages to install, `qemu-utils`, `dosfstools` and `e2fsprogs`; if a disk cannot be made, it
+stops before changing the binaries.
 
 The update script installs no package for the
 [`flatcar_sandbox`](../../nodes/linux/flatcar-sandbox.md) image, and downloads no image. The
