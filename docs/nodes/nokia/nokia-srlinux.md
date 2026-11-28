@@ -82,7 +82,8 @@ Sherpa handles as a virtual machine for `down`, `resume` and `status`.
 - Volumes are copied when the node is created, so a change on the server needs a `sherpa redeploy`.
   What SR Linux saves stays in the VM across `sherpa down` and `sherpa resume`.
 - The server needs the [`flatcar_sandbox`](../linux/flatcar-sandbox.md) image, which you import
-  once. The sandbox has a management address of its own, named `<node>-sbx`.
+  once. The sandbox has a management address of its own, named `<node>-sbx`, where
+  `ssh core@<node>-sbx` logs in to the sandbox to debug it.
 - The sandbox runs the imported image of the node's model and version, from the repo that version
   was imported or pulled from, with no repo override: `sherpa up` and `sherpa redeploy` refuse a
   node whose `image` names another repo, before they create anything. To run another repo, pull
