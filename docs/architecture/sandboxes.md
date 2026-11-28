@@ -18,6 +18,15 @@ A sandbox is a [virtual machine](virtual-machine.md) to Sherpa for `down`, `resu
 
 A sandbox stopped before its first boot finished needs a `sherpa redeploy`.
 
+A lab brought up before these models ran in sandboxes runs them as containers on the server's
+Docker. `sherpa down` and `sherpa resume` refuse such a node:
+
+```
+Node 'ceos1' was made before its model ran in a sandbox and has none; destroy the lab and bring it up again
+```
+
+Destroy the lab and bring it up again.
+
 ## Access
 
 | Command | Result |
@@ -49,6 +58,23 @@ copied onto the VM's config drive when the node is created.
   config.
 - Secret files sit on the config drive in the server's storage pool until `sherpa destroy` or
   `sherpa redeploy`.
+- A writable volume's empty folders are made in the container too.
+
+The config drive is an ISO 9660 image, so a volume of a node in a sandbox may hold only files
+and folders. `sherpa up` and `sherpa redeploy` refuse a volume whose source holds any of these,
+before any VM is made, naming the path:
+
+| Refused | Why |
+| ------- | --- |
+| A symlink | Sandboxes do not follow it; copy what it points to instead |
+| A FIFO, socket or device | Only files and folders go on the drive |
+| A folder more than four levels below the volume's source | ISO 9660 allows eight levels, and the drive takes four above a volume |
+| A file of 4 GiB or more | ISO 9660 holds files under 4 GiB |
+| A name longer than 31 characters | ISO 9660's names are that long at most |
+
+```
+Node 'ceos1' runs in a sandbox, whose config drive cannot carry volume source /srv/ceos1/flash/link: it is a symlink, which is not followed
+```
 
 ## Networking
 
@@ -66,7 +92,10 @@ when the lab has IPv6:
 - They come after the nodes' addresses in the lab's management network: in a lab of N nodes the
   first sandbox, in manifest order, has the address node N + 1 would have, the second N + 2, and
   so on.
-- The lab's name server names them `<node>-sbx` and `<node>-sbx.sherpa.lab.local`.
+- The lab's name server names them `<node>-sbx` and `<node>-sbx.sherpa.lab.local`, and its DHCP
+  server keeps the IPv4 address for the sandbox, also while the node is down.
+- They are its only addresses besides its IPv6 link-local one: it takes none from a router
+  advertisement. The network OS's interfaces are not affected.
 - They stay the same across `sherpa down`, `sherpa resume` and `sherpa redeploy`, and are given
   back by `sherpa destroy`.
 - They answer ping from the server and from the lab's nodes, and SSH, see
@@ -129,21 +158,31 @@ The arista_eos container, nokia_srlinux and the sonic_linux container run in a s
 boots the flatcar_sandbox image, and the server has none. ...
 ```
 
-The VM boots the image through Flatcar's own bootloader. While it boots, `sherpa console`
-shows Flatcar's boot messages before the network OS CLI.
+The VM boots an overlay of the image through Flatcar's own bootloader, with the kernel arguments
+in the image: Sherpa adds none and never changes the image. While it boots, `sherpa console`
+shows the bootloader's menu and the kernel's boot messages, then the network OS CLI. Once the
+VM's root file system is up, the kernel prints only errors there, so its info messages, such as
+interface renames, never mix into the CLI. An image with the
+[optional `quiet` edit](../nodes/linux/flatcar-sandbox.md#optional-boot-quietly) prints only
+errors from the kernel's start on, and boots faster.
 
 ## Docker Stores
 
-A VM does not hold a copy of its image for each node. Each image has a Docker store, a disk with
-the image loaded once, and every sandbox of the image boots on it without copying the image.
+A VM does not hold a copy of its image for each node. Each container image version has a Docker
+store, a disk with the image loaded once, and every sandbox of the version boots on it without
+copying the image.
 
-- The first `sherpa up` or `sherpa redeploy` that needs an image makes its store. It takes
+- The first `sherpa up` or `sherpa redeploy` that needs a version makes its store. It takes
   minutes, and a progress message says so. A later operation that needs the same store waits for
   it.
 - A store belongs to no lab. `sherpa destroy` keeps it.
-- Nothing removes a store when its image is deleted or imported again; an image imported again
-  gets a store of its own.
+- Importing or pulling the version again, or deleting it, removes its store; the next
+  `sherpa up` makes a new one. Both are refused while a lab's sandbox disk is built on the store,
+  running or stopped: destroy the lab first.
 - `sherpad` removes what an interrupted store build left when it starts. Finished stores are
   kept.
 
-The stores are in the [storage pool](storage.md).
+A store is `virtiob.qcow2` in its version's folder of the model's `sandbox` folder in the
+[images directory](storage.md#images), such as
+`/opt/sherpa/images/arista_eos/sandbox/4.35.0F/virtiob.qcow2` for cEOS 4.35.0F. No image can
+have the version `sandbox`.
