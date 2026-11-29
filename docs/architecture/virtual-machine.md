@@ -62,7 +62,7 @@ is already `always`.
 
 ## Disk Management
 
-Base images are imported into `/opt/sherpa/images/`. When a lab starts, each VM's boot disk is created in the Sherpa [storage pool](storage.md) (`sherpa-pool`, at `/opt/sherpa/libvirt/images/`) as a QCOW2 overlay on the base image, or as a full copy when `boot_disk.clone_method = "copy"`. See [Boot Disk Overlays](storage.md#boot-disk-overlays). The original base image is never modified. ZTP configuration disks, such as cloud-init ISOs, are created in the same pool.
+Base images are imported into `/opt/sherpa/images/<model>/virtual_machine/<version>/virtioa.qcow2` (see [Storage](storage.md#images)). When a lab starts, each VM's boot disk is created in the Sherpa [storage pool](storage.md) (`sherpa-pool`, at `/opt/sherpa/libvirt/images/`) as a QCOW2 overlay on the base image, or as a full copy when `boot_disk.clone_method = "copy"`. See [Boot Disk Overlays](storage.md#boot-disk-overlays). The original base image is never modified. ZTP configuration disks, such as cloud-init ISOs, are created in the same pool.
 
 Supported disk formats: `qcow2`, `raw`, `iso`, `img`.
 

@@ -54,7 +54,7 @@ These defaults can be overridden in the manifest.
 
 ## Image Management
 
-Unikernel images are stored in the same `images_dir` directory as VM images (default: `/opt/sherpa/images/`), organised by model and version, for example `/opt/sherpa/images/unikraft_unikernel/1.0.0/kernel.elf`. The file name depends on the boot mode:
+Unikernel images are stored in the same `images_dir` directory as VM images (default: `/opt/sherpa/images/`), in the model's `unikernel` folder, one folder per version, for example `/opt/sherpa/images/unikraft_unikernel/unikernel/1.0.0/kernel.elf` (see [Storage](storage.md#images)). The file name depends on the boot mode:
 
 | Boot Mode | Filename | Format |
 | --------- | -------- | ------ |

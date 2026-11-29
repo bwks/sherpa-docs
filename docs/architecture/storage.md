@@ -28,14 +28,30 @@ Sherpa organises files across several directories under `/opt/sherpa/`.
 
 Base images are stored in the `images_dir` directory (default: `/opt/sherpa/images/`). These are the source disk images imported via `sherpa server image import`.
 
+Each model has a folder, and in it one folder per kind of image file:
+
+| Path | Holds |
+| ---- | ----- |
+| `/opt/sherpa/images/<model>/virtual_machine/<version>/virtioa.qcow2` | a virtual machine image |
+| `/opt/sherpa/images/<model>/unikernel/<version>/kernel.elf` or `disk.qcow2` | a [unikernel](unikernel.md#image-management) image |
+| `/opt/sherpa/images/<model>/sandbox/<version>/virtiob.qcow2` | the [Docker store](sandboxes.md#docker-stores) of a container version that runs in a sandbox |
+| `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/aboot.iso` | the [Aboot ISO](../nodes/arista/arista-eos.md#aboot-iso) vEOS boots from |
+| `/opt/sherpa/images/blank_disk/` | the [blank disks](../install-update/install/automated.md#blank-disks) ZTP disks are copied from |
+
+Container images are in Docker, so no model has a `container` folder. A virtual machine and a
+unikernel of one model at the same version each have their own folder. Import puts an image in
+its kind's folder, and delete removes its file, then its version folder and its kind folder once
+each is empty, never another kind's files. To place an image by hand, copy it into its kind's
+version folder and run [`sherpa server image scan`](../command-reference.md#sherpa-server-image-scan),
+which reads each kind folder for that kind's file only. No image can have the version `sandbox`
+or `aboot_iso`.
+
 When a lab is created, Sherpa creates each VM's disk from the base image rather than modifying the original. This allows the same base image to be used across multiple labs simultaneously.
 
 Supported disk formats: `qcow2`, `iso`, `raw`, `json`, `ign`, `img`.
 
-A model's `sandbox` folder holds the [Docker stores](sandboxes.md#docker-stores) of its container
-versions that run in sandboxes, one version folder each:
-`/opt/sherpa/images/<model>/sandbox/<version>/virtiob.qcow2`. Sherpa makes them, and they are
-not images: the image scan skips the folder, and no image can have the version `sandbox`.
+Sherpa makes the Docker stores in a model's `sandbox` folder itself; they are not images, and
+the image scan never records them.
 
 ### Boot Disk Overlays
 

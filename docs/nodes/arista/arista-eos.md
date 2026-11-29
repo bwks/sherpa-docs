@@ -31,11 +31,11 @@ Look for the 64 bit `vEOS Lab` image. Both a Virtual Machine `QCOW2` image and a
 #### Aboot ISO
 
 Every vEOS version boots from the one Aboot ISO, which Sherpa reads from
-`/opt/sherpa/images/arista_eos/aboot_iso/aboot.iso`:
+`/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/aboot.iso`:
 
 ```
-mkdir -p /opt/sherpa/images/arista_eos/aboot_iso/
-cp /src/path/Aboot-veos-serial-8.0.2.iso /opt/sherpa/images/arista_eos/aboot_iso/aboot.iso
+mkdir -p /opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/
+cp /src/path/Aboot-veos-serial-8.0.2.iso /opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/aboot.iso
 ```
 
 !!! warning
