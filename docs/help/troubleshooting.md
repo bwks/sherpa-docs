@@ -9,7 +9,7 @@ qcow2: Image is corrupt; cannot be opened read/write
 ### Fix
 
 ```
-qemu-img check -r all  /opt/sherpa/images/<device_model>/<version>/virtioa.qcow2
+qemu-img check -r all  /opt/sherpa/images/<device_model>/virtual_machine/<version>/virtioa.qcow2
 ```
 
 ## sherpad does not start: the JWT secret is the wrong length

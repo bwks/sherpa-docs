@@ -28,6 +28,36 @@ sudo bash sherpa_update.sh --force
 
 `--version` needs a version: without one, the script says so, shows its usage and exits 1.
 
+## Destroy every lab first
+
+The update refuses a server with a lab, whether the lab is running or down, as a lab's disks are
+built on the node images, which a release may move. It checks before it downloads anything or
+stops `sherpad`, changes nothing, and names each lab by its ID:
+
+```
+[ERROR] The server has labs, running or down. Nothing was changed.
+  Lab 04fa6244
+Destroy each lab with `sherpa destroy` in its lab folder, or as an admin with
+`sherpa server clean <lab ID>`, then run this script again.
+```
+
+A lab is a folder in `/opt/sherpa/labs`, which `sherpad` makes when it builds the lab and removes
+when it destroys it. Destroy each lab, then run the update again.
+
+## Images move into kind folders
+
+At its first start, `sherpad` moves each image folder at `/opt/sherpa/images/<model>/<version>/`
+into the folder of its kind, `/opt/sherpa/images/<model>/virtual_machine/<version>/` or
+`/opt/sherpa/images/<model>/unikernel/<version>/`, as the image's record says, and the Aboot ISO
+folder to `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/`. It moves by rename, so every
+file keeps its owner, then sets each folder it moved to `775` and each file in it to `660`, the
+modes `sherpad doctor --images` sets, skipping symlinks. It never replaces or deletes a file. `blank_disk` and the
+`sandbox` folders stay where they are. It leaves where it is, and names in its log, a version
+folder with no image record, a file or link in a model's folder, a folder whose new place is
+already taken, and anything in the images folder that is not a model's folder. Move a version
+folder with no record into its kind's folder yourself and run `sherpa server image scan`. At the
+next start there is nothing left to move.
+
 ## What the update does
 
 1. It downloads the release while `sherpad` is still running. If a download fails, it stops and

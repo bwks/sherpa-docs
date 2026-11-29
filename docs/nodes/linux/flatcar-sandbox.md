@@ -70,7 +70,9 @@ sherpa server image import \
   --default
 ```
 
-Sandboxes boot the default version. A lab's sandboxes keep the version they were made with until
+Sherpa puts the image at
+`/opt/sherpa/images/flatcar_sandbox/virtual_machine/<version>/virtioa.qcow2`. Sandboxes boot the
+default version. A lab's sandboxes keep the version they were made with until
 they are redeployed. Sherpa never changes the image: each sandbox boots an overlay of it.
 
 ## Default Parameters

@@ -88,7 +88,9 @@ port = 8083
 
 ## Troubleshooting
 
-**Image not found.** Scan the images directory, then list unikernel images:
+**Image not found.** Check that the disk is at
+`/opt/sherpa/images/nanos_unikernel/unikernel/<version>/disk.qcow2`, scan the images directory,
+then list unikernel images:
 
 ```bash
 sherpa server image scan --kind unikernel

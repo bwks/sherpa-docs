@@ -1035,7 +1035,10 @@ sherpa server image list [model]
 ### `sherpa server image scan`
 
 Record images that are on the server but not in its database: VM and unikernel disk images in
-the images directory, and container images in local Docker, such as ones pulled with
+the images directory, each read from its kind's folder,
+`/opt/sherpa/images/<model>/virtual_machine/<version>/virtioa.qcow2` or
+`/opt/sherpa/images/<model>/unikernel/<version>/` with the file of the boot mode (see
+[Storage](architecture/storage.md#images)), and container images in local Docker, such as ones pulled with
 `docker pull`. A model's first image found becomes its default only when the model has no
 default yet; see [default versions](#default-versions). A version already recorded is reported
 as `already_exists` and left as it is.
@@ -1169,9 +1172,9 @@ Delete an imported image: its record, then a VM's or unikernel's file, or a cont
 Docker image (its repo at its version, through the Docker API; another tag of the same image,
 such as the one it was pulled as, is kept). If it was the model's default, the most recently
 added remaining version becomes the default; see [default versions](#default-versions).
-A VM and a unikernel of the same model and version share a folder under
-`/opt/sherpa/images/<model>/<version>/`: deleting one removes only its own file, and the folder
-goes with the last file in it.
+A VM's or unikernel's file is in `/opt/sherpa/images/<model>/<kind>/<version>/`: deleting it
+removes that file, then the version folder and the kind folder once each is empty, and never
+another kind's or another version's files.
 
 The delete is refused while the image is in use:
 

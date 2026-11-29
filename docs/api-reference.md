@@ -360,8 +360,8 @@ none is refused as invalid (400, or `InvalidParams`), naming the model.
 `image.delete` and `DELETE /api/v1/images/{model}/{kind}/{version}` delete the image's record,
 then the image itself, and answer with `model`, `kind`, `version`, `db_deleted`,
 `image_deleted` and `new_default`. `image_deleted` says whether the image itself was deleted: a
-virtual machine's or unikernel's file, with its version folder once no other kind's file is
-left in it, or a container's Docker image, its `repo` at its
+virtual machine's or unikernel's file, with its version folder and then its kind folder once
+each is empty, or a container's Docker image, its `repo` at its
 `version`. Another tag of the same Docker image, such as the one it was pulled as, is kept.
 
 The delete is refused as a conflict (409, or `Conflict`), naming what holds the image:
