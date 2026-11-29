@@ -58,6 +58,14 @@ already taken, and anything in the images folder that is not a model's folder. M
 folder with no record into its kind's folder yourself and run `sherpa server image scan`. At the
 next start there is nothing left to move.
 
+libvirt makes an image a lab has used owned by `libvirt-qemu`, so `sherpad` cannot set its mode
+during the move and logs a warning for it. Run `sherpad doctor --images` after the update to set
+every image folder to `775` and every image file to `660`:
+
+```
+sudo sherpad doctor --images
+```
+
 ## What the update does
 
 1. It downloads the release while `sherpad` is still running. If a download fails, it stops and
