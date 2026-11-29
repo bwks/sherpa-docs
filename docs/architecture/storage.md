@@ -39,9 +39,9 @@ Each model has a folder, and in it one folder per kind of image file:
 | `/opt/sherpa/images/blank_disk/` | the [blank disks](../install-update/install/automated.md#blank-disks) ZTP disks are copied from |
 
 Container images are in Docker, so no model has a `container` folder. A virtual machine and a
-unikernel of one model at the same version each have their own folder. Import puts an image in
-its kind's folder, and delete removes its file, then its version folder and its kind folder once
-each is empty, never another kind's files. To place an image by hand, copy it into its kind's
+unikernel of one model at the same version each have their own folder. Import and download put
+an image in its kind's folder, as a file of mode `660`, and delete removes its file, then its
+version folder and its kind folder once each is empty, never another kind's files. To place an image by hand, copy it into its kind's
 version folder and run [`sherpa server image scan`](../command-reference.md#sherpa-server-image-scan),
 which reads each kind folder for that kind's file only. No image can have the version `sandbox`
 or `aboot_iso`.

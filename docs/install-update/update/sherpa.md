@@ -49,8 +49,9 @@ when it destroys it. Destroy each lab, then run the update again.
 At its first start, `sherpad` moves each image folder at `/opt/sherpa/images/<model>/<version>/`
 into the folder of its kind, `/opt/sherpa/images/<model>/virtual_machine/<version>/` or
 `/opt/sherpa/images/<model>/unikernel/<version>/`, as the image's record says, and the Aboot ISO
-folder to `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/`. It only renames, so every
-file keeps its owner and mode, and it never replaces or deletes a file. `blank_disk` and the
+folder to `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/`. It moves by rename, so every
+file keeps its owner, then sets each folder it moved to `775` and each file in it to `660`, the
+modes `sherpad doctor --images` sets, skipping symlinks. It never replaces or deletes a file. `blank_disk` and the
 `sandbox` folders stay where they are. It leaves where it is, and names in its log, a version
 folder with no image record, a file or link in a model's folder, a folder whose new place is
 already taken, and anything in the images folder that is not a model's folder. Move a version
