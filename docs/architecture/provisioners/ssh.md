@@ -142,7 +142,7 @@ order.
 - One of these virtual machine models: `alma_linux`, `alpine_linux`, `centos_linux`,
   `devbox_linux`, `fedora_linux`, `flatcar_linux`, `kali_linux`, `nixos_linux`,
   `omarchy_linux`, `opensuse_linux`, `redhat_linux`, `rocky_linux`, `suse_linux`,
-  `ubuntu_linux`, `free_bsd` and `open_bsd`. `sherpa validate` and `sherpa up` refuse an `ssh`
+  `ubuntu_linux`, `free_bsd`, `open_bsd` and `net_bsd`. `sherpa validate` and `sherpa up` refuse an `ssh`
   provisioner on any other model, `talos_linux`, `sonic_linux`, `generic` and the server
   appliances included, naming the node and the model.
 

@@ -36,10 +36,10 @@ example with a `startup_scripts` entry that runs `apk add bash sudo`.
 On NixOS your account gets Bash from the system profile, `/run/current-system/sw/bin/bash`,
 because NixOS has no `/bin/bash`, and passwordless `sudo` through the `wheel` group.
 
-FreeBSD and OpenBSD also keep their own tools: your account gets the `sh` shell and joins the
-`wheel` group. On OpenBSD, admin rights use `doas`, part of the base system, which lets `wheel`
-run commands as root without a password. On FreeBSD they use passwordless `sudo`, which the
-image includes.
+FreeBSD, OpenBSD and NetBSD also keep their own tools: your account gets the `sh` shell and joins
+the `wheel` group. On OpenBSD, admin rights use `doas`, part of the base system, which lets `wheel`
+run commands as root without a password. On FreeBSD and NetBSD they use passwordless `sudo`, which
+the image includes.
 
 On Flatcar your account joins the `wheel` and `docker` groups and has passwordless `sudo`, and
 gets your account's keys like every other node.
@@ -131,7 +131,7 @@ share one. `sherpa up` and `sherpa download` write them to your lab folder, for 
 ## Passwords on Nodes
 
 Sherpa writes your device password into each node's configuration in the form the device takes.
-Linux, NixOS, Alpine, FreeBSD, Flatcar, Arista, Junos, FRR, SONiC and PAN-OS get a salted hash.
+Linux, NixOS, Alpine, FreeBSD, NetBSD, Flatcar, Arista, Junos, FRR, SONiC and PAN-OS get a salted hash.
 The others take plain text, because the device needs it or hashes it itself. Where the
 configuration is served over the lab network (TFTP and HTTP), it carries only a hash. Aruba
 AOS-CX, which has no hash form, gets no password at all.
@@ -143,6 +143,7 @@ AOS-CX, which has no hash form, gets no password at all.
 | Alpine | you, `wheel` and `doas` | SHA-512 hash | cloud-init CD-ROM |
 | FreeBSD | you, `wheel` and `sudo` | SHA-512 hash | cloud-init CD-ROM |
 | OpenBSD | you, `wheel` and `doas` | plain text to cloud-init, which hashes it on the node | cloud-init CD-ROM |
+| NetBSD | you, `wheel` and `sudo` | Argon2id hash | cloud-init CD-ROM |
 | Windows Server, `devbox_windows` | you, local Administrator | plain text (cloudbase-init needs it) | cloudbase-init CD-ROM |
 | Flatcar | you, `wheel` and `docker` | SHA-512 hash | Ignition |
 | Arista vEOS | you | SHA-512 hash | TFTP |
@@ -185,6 +186,7 @@ it. Start the lab from an account with a name the node takes.
 | `arista_eos` | a letter or digit first (not `_`) |
 | `paloalto_panos` | at most 31 characters |
 | `open_bsd` | at most 31 characters |
+| `net_bsd` | at most 16 characters |
 
 ## Connect
 
