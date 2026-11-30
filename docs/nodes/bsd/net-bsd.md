@@ -65,6 +65,9 @@ model = "net_bsd"
   node. cloud-init's NetBSD network renderer does not configure IPv6 addresses, so Sherpa sends
   NetBSD nodes IPv4 settings only. The management address is set in `/etc/rc.conf`
   (`ifconfig_vioif0` and `defaultroute`).
+- cloud-init leaves `/etc/hosts` as the image ships it: cloud-init has no hosts template for
+  NetBSD, so Sherpa does not have it manage the file. The node's name resolves through the lab
+  DNS.
 - [Your account](../../architecture/personal-accounts.md) has the `sh` shell, a home under
   `/home`, and is in `wheel`. Admin rights use passwordless `sudo`, which the image includes
   from pkgsrc; its rule is in `/usr/pkg/etc/sudoers.d`. NetBSD has no `doas`.
