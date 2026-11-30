@@ -1223,11 +1223,14 @@ running". `stop`, `restart` and `status` act on the PID in the file only when th
 
 ### `sherpad doctor`
 
-With `--images`, set the modes of the node images in `/opt/sherpa/images`: every folder `775`,
-every file `660`, and the [blank disk](install-update/install/automated.md#blank-disks) templates
-in `blank_disk` `400`, which only `sherpad`, as `sherpa`, reads. It never follows a symlink: it
-skips each one it finds, leaving the link and its target as they are, names it with
-`Skipped symlink <path>`, and goes on with the rest.
+With `--images`, set the owners and modes of the node images in `/opt/sherpa/images`: every
+folder `775`, every file `640` and owned by `sherpa:kvm`, and the
+[blank disk](install-update/install/automated.md#blank-disks) templates in `blank_disk` `400`,
+which only `sherpad`, as `sherpa`, reads. QEMU reads the images through the `kvm` group. Run it
+as root, `sudo sherpad doctor --images`, so it can give back to `sherpa` a file another account
+owns, such as `libvirt-qemu`. It never follows a symlink: it skips each one it finds, leaving
+the link and its target as they are, names it with `Skipped symlink <path>`, and goes on with
+the rest.
 
 ### `sherpad check-database`
 
