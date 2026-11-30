@@ -65,6 +65,7 @@ nav = [
     { "BSD" = [
       "nodes/bsd/free-bsd.md",
       "nodes/bsd/open-bsd.md",
+      "nodes/bsd/net-bsd.md",
     ] },
     { "Cisco" = [
       "nodes/cisco/general.md",

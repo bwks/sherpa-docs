@@ -398,7 +398,8 @@ stored on the Sherpa server and are not for secrets.
 
 Startup scripts run as root. Each script is run directly, so start it with a shebang line,
 such as `#!/bin/bash`, to choose its interpreter. A script without one runs with the node's
-`/bin/sh`. Alpine, FreeBSD and OpenBSD do not ship Bash, so use `#!/bin/sh` there.
+`/bin/sh`. Alpine, FreeBSD and OpenBSD do not ship Bash, and NetBSD has it only as
+`/usr/pkg/bin/bash`, so use `#!/bin/sh` there.
 
 ##### systemd_units (list&lt;object&gt;)
 

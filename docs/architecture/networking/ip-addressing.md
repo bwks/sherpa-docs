@@ -104,6 +104,8 @@ These models do not yet configure an IPv6 management address:
 - OpenBSD. cloud-init's OpenBSD network renderer never configures IPv6 addresses, and it fails
   on an IPv6 default route, which would leave the node with no network. Sherpa therefore sends
   OpenBSD nodes IPv4 settings only. See [OpenBSD](../../nodes/bsd/open-bsd.md#notes).
+- NetBSD. cloud-init's NetBSD network renderer never configures IPv6 addresses, so Sherpa sends
+  NetBSD nodes IPv4 settings only. See [NetBSD](../../nodes/bsd/net-bsd.md#notes).
 - Palo Alto PAN-OS
 
 The generated [SSH config](../ssh.md) always uses the IPv4 address as the host name.
