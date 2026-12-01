@@ -30,54 +30,14 @@ sudo bash sherpa_update.sh --force
 
 ## Labs and the update
 
-A lab's disks are built on the node images. The update refuses a server with a lab, whether the
-lab is running or down, when the installed `sherpad` is older than v0.9.6 and the release it
-updates to is v0.9.6 or later, as that release moves the images into
-[kind folders](#images-move-into-kind-folders). It also refuses one when it cannot read the
-installed `sherpad`'s version. It checks before it downloads anything or stops `sherpad`, changes
-nothing, and names each lab by its ID:
-
-```
-[ERROR] v0.9.6 moves the images the labs' disks are built on, and the server has labs, running or down.
-[ERROR] Nothing was changed.
-  Lab 04fa6244
-Destroy each lab with `sherpa destroy` in its lab folder, or as an admin with
-`sherpa server clean <lab ID>`, then run this script again.
-```
+A lab's disks are built on the node images. When a release moves those images, the update refuses
+a server with a lab, whether the lab is running or down. It checks before it downloads anything or
+stops `sherpad`, changes nothing, and names each lab by its ID. Destroy each lab with
+`sherpa destroy` in its lab folder, or as an admin with `sherpa server clean <lab ID>`, then run
+the update again. Any other update keeps the labs.
 
 A lab is a folder in `/opt/sherpa/labs`, which `sherpad` makes when it builds the lab and removes
-when it destroys it. Destroy each lab, then run the update again. Any other update keeps the labs.
-
-An update with labs from a release older than v0.9.8 to v0.9.8 or later, which gives the images to
-`sherpa:kvm`, goes ahead with a warning that names each lab. libvirt gives a lab's base images back
-to `sherpa:sherpa` when the lab stops, so once those labs are destroyed run:
-
-```
-sudo sherpad doctor --images
-```
-
-## Images move into kind folders
-
-At its first start, `sherpad` moves each image folder at `/opt/sherpa/images/<model>/<version>/`
-into the folder of its kind, `/opt/sherpa/images/<model>/virtual_machine/<version>/` or
-`/opt/sherpa/images/<model>/unikernel/<version>/`, as the image's record says, and the Aboot ISO
-folder to `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/`. It moves by rename, so every
-file keeps its user, then sets each folder it moved to `775` and each file in it to `640` with
-group `kvm`, the modes and group `sherpad doctor --images` sets, skipping symlinks. It never replaces or deletes a file. `blank_disk` and the
-`sandbox` folders stay where they are. It leaves where it is, and names in its log, a version
-folder with no image record, a file or link in a model's folder, a folder whose new place is
-already taken, and anything in the images folder that is not a model's folder. Move a version
-folder with no record into its kind's folder yourself and run `sherpa server image scan`. At the
-next start there is nothing left to move.
-
-An image file another account owns, such as `libvirt-qemu`, cannot be changed by `sherpad`,
-which logs a warning for it during the move. Run `sherpad doctor --images` once after
-the update to give every image file back to `sherpa:kvm` with mode `640`, and set every image
-folder to `775`:
-
-```
-sudo sherpad doctor --images
-```
+when it destroys it.
 
 ## What the update does
 
