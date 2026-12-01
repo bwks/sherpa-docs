@@ -28,21 +28,33 @@ sudo bash sherpa_update.sh --force
 
 `--version` needs a version: without one, the script says so, shows its usage and exits 1.
 
-## Destroy every lab first
+## Labs and the update
 
-The update refuses a server with a lab, whether the lab is running or down, as a lab's disks are
-built on the node images, which a release may move. It checks before it downloads anything or
-stops `sherpad`, changes nothing, and names each lab by its ID:
+A lab's disks are built on the node images. The update refuses a server with a lab, whether the
+lab is running or down, when the installed `sherpad` is older than v0.9.6 and the release it
+updates to is v0.9.6 or later, as that release moves the images into
+[kind folders](#images-move-into-kind-folders). It also refuses one when it cannot read the
+installed `sherpad`'s version. It checks before it downloads anything or stops `sherpad`, changes
+nothing, and names each lab by its ID:
 
 ```
-[ERROR] The server has labs, running or down. Nothing was changed.
+[ERROR] v0.9.6 moves the images the labs' disks are built on, and the server has labs, running or down.
+[ERROR] Nothing was changed.
   Lab 04fa6244
 Destroy each lab with `sherpa destroy` in its lab folder, or as an admin with
 `sherpa server clean <lab ID>`, then run this script again.
 ```
 
 A lab is a folder in `/opt/sherpa/labs`, which `sherpad` makes when it builds the lab and removes
-when it destroys it. Destroy each lab, then run the update again.
+when it destroys it. Destroy each lab, then run the update again. Any other update keeps the labs.
+
+An update with labs from a release older than v0.9.8 to v0.9.8 or later, which gives the images to
+`sherpa:kvm`, goes ahead with a warning that names each lab. libvirt gives a lab's base images back
+to `sherpa:sherpa` when the lab stops, so once those labs are destroyed run:
+
+```
+sudo sherpad doctor --images
+```
 
 ## Images move into kind folders
 
