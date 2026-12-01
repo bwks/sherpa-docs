@@ -40,9 +40,9 @@ Each model has a folder, and in it one folder per kind of image file:
 
 Container images are in Docker, so no model has a `container` folder. A virtual machine and a
 unikernel of one model at the same version each have their own folder. Import and download put
-an image in its kind's folder, as a file of mode `660`, and delete removes its file, then its
-version folder and its kind folder once each is empty, never another kind's files. To place an image by hand, copy it into its kind's
-version folder and run [`sherpa server image scan`](../command-reference.md#sherpa-server-image-scan),
+an image in its kind's folder, as a file of mode `640` owned by `sherpa:kvm`, and delete removes its file, then its
+version folder and its kind folder once each is empty, never another kind's files. To place an image by hand, install it into its kind's
+version folder with that owner and mode, `sudo install -o sherpa -g kvm -m 640 <file> <path>`, and run [`sherpa server image scan`](../command-reference.md#sherpa-server-image-scan),
 which reads each kind folder for that kind's file only. No image can have the version `sandbox`
 or `aboot_iso`.
 
@@ -138,6 +138,15 @@ Lab files hold node configuration and the data from your manifest, so only Sherp
 
 Volumes in the storage pool are created with mode `0600`. While a VM runs, libvirt hands its
 disks, ISO and Flatcar's Ignition file to the QEMU user.
+
+Every file in `/opt/sherpa/images` is owned by `sherpa:kvm` with mode `640`, and the blank disk
+templates `400`. A lab disk is an overlay on its base image, and a sandbox's Docker disk an
+overlay on its Docker store: QEMU, which runs as `libvirt-qemu`, a member of `kvm`, reads the
+base image and the store through the group, and libvirt never changes their owner, so `sherpad`
+can replace, move and delete them while labs use them. The install and update scripts add
+`libvirt-qemu` and `sherpa` to `kvm` when either is not in it. If an image file has another
+owner or mode, for example one copied in by hand,
+[`sudo sherpad doctor --images`](../command-reference.md#sherpad-doctor) sets them.
 
 `sherpad` applies these directory modes each time it starts, and the install and update
 scripts set them too. If `sherpad` cannot apply them, for example because another user owns a

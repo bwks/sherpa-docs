@@ -50,17 +50,18 @@ At its first start, `sherpad` moves each image folder at `/opt/sherpa/images/<mo
 into the folder of its kind, `/opt/sherpa/images/<model>/virtual_machine/<version>/` or
 `/opt/sherpa/images/<model>/unikernel/<version>/`, as the image's record says, and the Aboot ISO
 folder to `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/`. It moves by rename, so every
-file keeps its owner, then sets each folder it moved to `775` and each file in it to `660`, the
-modes `sherpad doctor --images` sets, skipping symlinks. It never replaces or deletes a file. `blank_disk` and the
+file keeps its user, then sets each folder it moved to `775` and each file in it to `640` with
+group `kvm`, the modes and group `sherpad doctor --images` sets, skipping symlinks. It never replaces or deletes a file. `blank_disk` and the
 `sandbox` folders stay where they are. It leaves where it is, and names in its log, a version
 folder with no image record, a file or link in a model's folder, a folder whose new place is
 already taken, and anything in the images folder that is not a model's folder. Move a version
 folder with no record into its kind's folder yourself and run `sherpa server image scan`. At the
 next start there is nothing left to move.
 
-libvirt makes an image a lab has used owned by `libvirt-qemu`, so `sherpad` cannot set its mode
-during the move and logs a warning for it. Run `sherpad doctor --images` after the update to set
-every image folder to `775` and every image file to `660`:
+An image file another account owns, such as `libvirt-qemu`, cannot be changed by `sherpad`,
+which logs a warning for it during the move. Run `sherpad doctor --images` once after
+the update to give every image file back to `sherpa:kvm` with mode `640`, and set every image
+folder to `775`:
 
 ```
 sudo sherpad doctor --images
@@ -106,7 +107,9 @@ yourself, use [`sherpa server backup`](../../architecture/database.md#backups) a
 the key apart from it. The update script creates `/opt/sherpa/.secret` (mode `700`, owned by
 `sherpa`) if it is missing.
 
-On every run, even when there is nothing to install, the update script pulls the router image
+On every run, even when there is nothing to install, the update script adds `libvirt-qemu`, the
+account QEMU runs as, and `sherpa` to the `kvm` group when either is not in it: QEMU reads the
+node images through that group. It also pulls the router image
 the release pins, and creates each
 [blank disk](../install/automated.md#blank-disks) that is missing from
 `/opt/sherpa/images/blank_disk/`, before it stops `sherpad`. It never changes a disk that is

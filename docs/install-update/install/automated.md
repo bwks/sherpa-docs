@@ -30,7 +30,10 @@ these folders' owners and modes only, never what is in them, and stop without ch
 that has a symlink in it.
 
 Members of the `sherpa` group can read the lab folders and the log, and can write the images
-folder, `/opt/sherpa/images`, and its blank disk folder; nothing else.
+folder, `/opt/sherpa/images`, and its blank disk folder; nothing else. Each image file in it is
+`sherpa:kvm`, `640`: the install script adds `libvirt-qemu`, the account QEMU runs as, and
+`sherpa` to the `kvm` group when either is not in it, and QEMU reads the images through that
+group.
 
 The install script, `sherpad init` and the update script give Sherpa's configuration and log
 files these modes, all owned by `sherpa:sherpa`. The files that can hold secrets are readable
@@ -80,7 +83,7 @@ template in `/opt/sherpa/images/blank_disk/` and writes the node's config onto:
 The install script creates them, as `sherpa`, with `base.img`, `fat16.img` and ext4 `data-disk`
 disks of 100 MiB, 200 MiB and 1 to 5 GiB that no node uses yet. Each is `400`, owned by
 `sherpa:sherpa`, in a folder `775`: only `sherpad`, as `sherpa`, reads a template, to copy it,
-and nodes boot from the copies. `sherpad doctor --images` sets the templates back to `400`. It installs the tools that make them, `qemu-utils`, `dosfstools` and
+and nodes boot from the copies. `sherpad doctor --images` sets the templates back to `400`, owned by `sherpa:kvm`. It installs the tools that make them, `qemu-utils`, `dosfstools` and
 `e2fsprogs`, with its other packages.
 
 The script only creates a disk that is missing, and never changes one that is there. The
