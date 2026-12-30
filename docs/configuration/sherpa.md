@@ -59,7 +59,7 @@ reserve_mib = 4096
 overcommit_percent = 100
 
 [firecracker]
-socket_path = "/run/sherpa-fcmd/fcmd.sock"
+socket_path = "/run/sherpa-firecrackerd/firecrackerd.sock"
 disks_dir = "/opt/sherpa/firecracker/disks"
 default_boot_args = "console=ttyS0 reboot=k panic=1 net.ifnames=0 quiet"
 ```
@@ -232,7 +232,7 @@ Nothing is created or started when a request is refused.
 
 The memory promised is the configured memory of every running or paused virtual machine and
 unikernel on the server, Sherpa's and any others libvirt runs, every running Firecracker microVM
-reported by `sherpa-fcmd`, the memory limit of every running
+reported by `sherpa-firecrackerd`, the memory limit of every running
 or paused container that has one, Sherpa's and any others Docker runs, plus the nodes other
 requests are starting. It is compared with the server's memory, less any reserved hugepages and
 `reserve_mib`, times `overcommit_percent` percent, rounded down to a whole MiB. Free memory is
@@ -268,12 +268,12 @@ Restart `sherpad` after editing the server configuration.
 
 ### `[firecracker]`
 
-Settings for the Firecracker [microVM](../architecture/micro-vm.md) host daemon (`sherpa-fcmd`)
+Settings for the Firecracker [microVM](../architecture/micro-vm.md) host daemon (`sherpa-firecrackerd`)
 and per-node disks. The section is optional; restart `sherpad` after changing it.
 
 | Property | Type | Default | Description |
 | -------- | ---- | ------- | ----------- |
-| `socket_path` | string | `/run/sherpa-fcmd/fcmd.sock` | UNIX domain socket exposed by `sherpa-fcmd` |
+| `socket_path` | string | `/run/sherpa-firecrackerd/firecrackerd.sock` | UNIX domain socket exposed by `sherpa-firecrackerd` |
 | `disks_dir` | string | `/opt/sherpa/firecracker/disks` | Directory holding per-node cloned `rootfs.ext4` and seed ISO files |
 | `default_boot_args` | string | `console=ttyS0 reboot=k panic=1 net.ifnames=0 quiet` | Fallback kernel command line when neither the node manifest nor the image sets `boot_args` |
 

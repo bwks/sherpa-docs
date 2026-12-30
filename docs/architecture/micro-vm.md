@@ -13,13 +13,13 @@ Sherpa supports `micro_vm` on two runnable models, plus the host kernel base ima
 | [`generic`](../nodes/generic/generic.md#microvm) | `micro_vm` | Any Linux `ext4` rootfs image |
 | [`firecracker_kernel`](../nodes/linux/firecracker-kernel.md) | `micro_vm` | Uncompressed Linux `vmlinux` kernel (base image only; refused as a lab node) |
 
-## Host Daemon (`sherpa-fcmd`)
+## Host Daemon (`sherpa-firecrackerd`)
 
 `sherpad` runs as the unprivileged `sherpa` service account and cannot create host TAP devices or
-enter `jailer` chroots. A companion root daemon, `sherpa-fcmd`, owns Firecracker microVM
+enter `jailer` chroots. A companion root daemon, `sherpa-firecrackerd`, owns Firecracker microVM
 processes and their PTY serial consoles:
 
-- Listens on `/run/sherpa-fcmd/fcmd.sock` (owned `root:sherpa`, mode `0660`).
+- Listens on `/run/sherpa-firecrackerd/firecrackerd.sock` (owned `root:sherpa`, mode `0660`).
 - Launches each microVM via Firecracker's `jailer` with a dedicated unprivileged UID/GID
   (`200000`–`259999`), `--new-pid-ns`, `--cgroup-version 2`, and `--enable-pci`.
 - Stages the kernel (`vmlinux`), optional cloud-init `NoCloud` seed ISO (`cidata.iso`), and
@@ -27,7 +27,7 @@ processes and their PTY serial consoles:
 - Persists each node's spec under `/opt/sherpa/firecracker/state/` so running microVMs and
   their console relays survive `sherpad` restarts.
 
-`sherpa-fcmd` requires the `firecracker` and `jailer` binaries at `/usr/local/bin/firecracker`
+`sherpa-firecrackerd` requires the `firecracker` and `jailer` binaries at `/usr/local/bin/firecracker`
 and `/usr/local/bin/jailer`. See [Automated Install](../install-update/install/automated.md#firecracker-microvms).
 
 ## How it Works
@@ -41,7 +41,7 @@ When a lab is created, Sherpa performs the following for each `micro_vm` node:
 3. **Provision rootfs**: creates a per-node sparse copy (`--reflink=auto`) of the base
    `rootfs.ext4` under `/opt/sherpa/firecracker/disks/` and grows the filesystem with `e2fsck`
    and `resize2fs` if `boot_disk.size` is set larger than the base image.
-4. **Launch jailed microVM**: `sherpa-fcmd` creates the node's host TAP interfaces, spawns
+4. **Launch jailed microVM**: `sherpa-firecrackerd` creates the node's host TAP interfaces, spawns
    `jailer` + `firecracker --enable-pci`, configures the machine, boot source, drives, and
    network interfaces over Firecracker's local API socket, and sends `InstanceStart`.
 5. **Attach links and wait for readiness**: attaches eBPF redirect programs to P2P TAPs and
@@ -93,7 +93,7 @@ guest as `eth0`, `eth1`, and so on.
 
 ## Console Access
 
-`sherpa-fcmd` allocates a PTY for each microVM's serial console (`console=ttyS0`) and relays it
+`sherpa-firecrackerd` allocates a PTY for each microVM's serial console (`console=ttyS0`) and relays it
 to `/opt/sherpa/run/console/<lab-id>/<node-index>.serial`. Connect with `sherpa console <node>`.
 See [Serial Console](console.md).
 

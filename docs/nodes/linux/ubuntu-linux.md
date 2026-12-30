@@ -70,7 +70,7 @@ model = "ubuntu_linux"
 ## MicroVM
 
 Runs a minimal Ubuntu 26.04 LTS (`resolute`) `ext4` rootfs under Firecracker and `jailer`.
-Requires a [`firecracker_kernel`](firecracker-kernel.md) image and `sherpa-fcmd` on the host.
+Requires a [`firecracker_kernel`](firecracker-kernel.md) image and `sherpa-firecrackerd` on the host.
 
 ### Base Image
 

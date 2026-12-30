@@ -29,7 +29,7 @@ Sherpa supports four node kinds through different virtualisation providers:
 | [Virtual Machine](virtual-machine.md) | KVM/QEMU via Libvirt | Virtual Machine |
 | [Container](container.md) | Docker (Bollard API) | Container |
 | [Unikernel](unikernel.md) | Nanos and Unikraft via Libvirt | Unikernel |
-| [MicroVM](micro-vm.md) | Firecracker + `jailer` via `sherpa-fcmd` | MicroVM |
+| [MicroVM](micro-vm.md) | Firecracker + `jailer` via `sherpa-firecrackerd` | MicroVM |
 
 ### Virtual Machines
 
@@ -45,7 +45,7 @@ Unikernels are single-purpose machine images that run directly on KVM/QEMU via L
 
 ### MicroVMs
 
-MicroVMs run isolated Linux guests on KVM via Firecracker and its `jailer` sandbox, owned by the companion root daemon `sherpa-fcmd`. Each microVM boots a shared host `vmlinux` kernel with a per-node sparse `ext4` rootfs and optional `cloud-init` seed ISO. See [MicroVM](micro-vm.md).
+MicroVMs run isolated Linux guests on KVM via Firecracker and its `jailer` sandbox, owned by the companion root daemon `sherpa-firecrackerd`. Each microVM boots a shared host `vmlinux` kernel with a per-node sparse `ext4` rootfs and optional `cloud-init` seed ISO. See [MicroVM](micro-vm.md).
 
 ## Database
 

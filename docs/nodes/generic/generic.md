@@ -199,7 +199,7 @@ cmdline = "/usr/bin/nginx"
 ## MicroVM
 
 Runs any Linux `ext4` rootfs image under Firecracker and `jailer`. Requires a
-[`firecracker_kernel`](../linux/firecracker-kernel.md) image and `sherpa-fcmd` on the host.
+[`firecracker_kernel`](../linux/firecracker-kernel.md) image and `sherpa-firecrackerd` on the host.
 
 ### Import Image
 

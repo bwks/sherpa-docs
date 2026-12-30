@@ -6,7 +6,7 @@ in your terminal. Other containers have no serial console; use `sherpa ssh`.
 
 ## How it Works
 
-libvirt binds each virtual machine and unikernel serial console — and `sherpa-fcmd` relays each
+libvirt binds each virtual machine and unikernel serial console — and `sherpa-firecrackerd` relays each
 microVM's PTY serial console — to a UNIX socket on the Sherpa server:
 
 ```

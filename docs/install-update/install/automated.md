@@ -44,7 +44,7 @@ OpenTelemetry collector that needs a token.
 | Path | Mode | Set by |
 |---|---|---|
 | `/opt/sherpa`, `/opt/sherpa/bin`, `/opt/sherpa/libvirt` | `755`, root's | install, update |
-| `/opt/sherpa/bin/sherpad`, `/opt/sherpa/bin/sherpa`, `/opt/sherpa/bin/sherpa-fcmd` | `755`, root's | install, update |
+| `/opt/sherpa/bin/sherpad`, `/opt/sherpa/bin/sherpa`, `/opt/sherpa/bin/sherpa-firecrackerd` | `755`, root's | install, update |
 | `/opt/sherpa/firecracker`, `/opt/sherpa/firecracker/disks` | `775`, `sherpa:sherpa` | install, update |
 | `/opt/sherpa/firecracker/state`, `/opt/sherpa/jailer` | `700`, root's | install, update |
 | `/opt/sherpa/config` | `750` | install, update |
@@ -102,10 +102,10 @@ installs `bzip2` with its other packages, to unpack the image.
 
 ## Firecracker MicroVMs
 
-The install script installs `sherpa-fcmd` and its systemd unit (`sherpa-fcmd.service`), along
+The install script installs `sherpa-firecrackerd` and its systemd unit (`sherpa-firecrackerd.service`), along
 with `/opt/sherpa/firecracker/` and `/opt/sherpa/jailer/`. To run `micro_vm` nodes, also
 install the `firecracker` and `jailer` binaries at `/usr/local/bin/firecracker` and
-`/usr/local/bin/jailer`, enable `sherpa-fcmd.service`, and import a
+`/usr/local/bin/jailer`, enable `sherpa-firecrackerd.service`, and import a
 [`firecracker_kernel`](../../nodes/linux/firecracker-kernel.md) image and a `micro_vm` rootfs
 image. See [MicroVM](../../architecture/micro-vm.md) and
 [bwks/firecracker-image](https://github.com/bwks/firecracker-image).
