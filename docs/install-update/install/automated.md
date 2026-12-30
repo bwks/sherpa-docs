@@ -44,7 +44,9 @@ OpenTelemetry collector that needs a token.
 | Path | Mode | Set by |
 |---|---|---|
 | `/opt/sherpa`, `/opt/sherpa/bin`, `/opt/sherpa/libvirt` | `755`, root's | install, update |
-| `/opt/sherpa/bin/sherpad`, `/opt/sherpa/bin/sherpa` | `755`, root's | install, update |
+| `/opt/sherpa/bin/sherpad`, `/opt/sherpa/bin/sherpa`, `/opt/sherpa/bin/sherpa-fcmd` | `755`, root's | install, update |
+| `/opt/sherpa/firecracker`, `/opt/sherpa/firecracker/disks` | `775`, `sherpa:sherpa` | install, update |
+| `/opt/sherpa/firecracker/state`, `/opt/sherpa/jailer` | `700`, root's | install, update |
 | `/opt/sherpa/config` | `750` | install, update |
 | `/opt/sherpa/config/sherpa.toml` | `600` | `sherpad init`, update |
 | `/opt/sherpa/env` | `750` | install, update |
@@ -97,6 +99,16 @@ The `arista_eos` container, `nokia_srlinux` and the `sonic_linux` container run 
 [`flatcar_sandbox`](../../nodes/linux/flatcar-sandbox.md) image. The install script downloads no
 image: download and import it yourself before the first lab with one of those nodes. The script
 installs `bzip2` with its other packages, to unpack the image.
+
+## Firecracker MicroVMs
+
+The install script installs `sherpa-fcmd` and its systemd unit (`sherpa-fcmd.service`), along
+with `/opt/sherpa/firecracker/` and `/opt/sherpa/jailer/`. To run `micro_vm` nodes, also
+install the `firecracker` and `jailer` binaries at `/usr/local/bin/firecracker` and
+`/usr/local/bin/jailer`, enable `sherpa-fcmd.service`, and import a
+[`firecracker_kernel`](../../nodes/linux/firecracker-kernel.md) image and a `micro_vm` rootfs
+image. See [MicroVM](../../architecture/micro-vm.md) and
+[bwks/firecracker-image](https://github.com/bwks/firecracker-image).
 
 ## Before the First Lab
 

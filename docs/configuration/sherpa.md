@@ -57,6 +57,11 @@ stop_timeout_secs = 10
 [host_memory]
 reserve_mib = 4096
 overcommit_percent = 100
+
+[firecracker]
+socket_path = "/run/sherpa-fcmd/fcmd.sock"
+disks_dir = "/opt/sherpa/firecracker/disks"
+default_boot_args = "console=ttyS0 reboot=k panic=1 net.ifnames=0 quiet"
 ```
 
 ### Base Fields
@@ -215,7 +220,7 @@ which enables Tailscale and names the client auth-key environment variable.
 
 ### `[host_memory]`
 
-How much memory the server may give its virtual machines, unikernels and containers. Before `sherpa up`,
+How much memory the server may give its virtual machines, unikernels, microVMs, and containers. Before `sherpa up`,
 `sherpa redeploy`, `sherpa resume` or a node start in the web UI starts any node, the server
 adds up the memory already promised and refuses the request if the new nodes do not fit.
 Nothing is created or started when a request is refused.
@@ -226,7 +231,8 @@ Nothing is created or started when a request is refused.
 | `overcommit_percent` | int | `100` | The percentage of the memory left after the reserve guests may be given in total, for example `150` for 1.5 times. Must be at least `1` |
 
 The memory promised is the configured memory of every running or paused virtual machine and
-unikernel on the server, Sherpa's and any others libvirt runs, the memory limit of every running
+unikernel on the server, Sherpa's and any others libvirt runs, every running Firecracker microVM
+reported by `sherpa-fcmd`, the memory limit of every running
 or paused container that has one, Sherpa's and any others Docker runs, plus the nodes other
 requests are starting. It is compared with the server's memory, less any reserved hugepages and
 `reserve_mib`, times `overcommit_percent` percent, rounded down to a whole MiB. Free memory is
@@ -259,6 +265,17 @@ status `75`, and the API returns the [`INSUFFICIENT_MEMORY` error](../api-refere
 
 An `overcommit_percent` below `1` prevents server startup, and the error names the setting.
 Restart `sherpad` after editing the server configuration.
+
+### `[firecracker]`
+
+Settings for the Firecracker [microVM](../architecture/micro-vm.md) host daemon (`sherpa-fcmd`)
+and per-node disks. The section is optional; restart `sherpad` after changing it.
+
+| Property | Type | Default | Description |
+| -------- | ---- | ------- | ----------- |
+| `socket_path` | string | `/run/sherpa-fcmd/fcmd.sock` | UNIX domain socket exposed by `sherpa-fcmd` |
+| `disks_dir` | string | `/opt/sherpa/firecracker/disks` | Directory holding per-node cloned `rootfs.ext4` and seed ISO files |
+| `default_boot_args` | string | `console=ttyS0 reboot=k panic=1 net.ifnames=0 quiet` | Fallback kernel command line when neither the node manifest nor the image sets `boot_args` |
 
 ## Client Configuration
 

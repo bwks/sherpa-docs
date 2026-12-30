@@ -1,6 +1,6 @@
 # Overview
 
-Sherpa is a lab management platform for building virtual network topologies using virtual machines, containers, and unikernels. It is designed as a client/server architecture with multiple access methods.
+Sherpa is a lab management platform for building virtual network topologies using virtual machines, containers, unikernels, and Firecracker microVMs. It is designed as a client/server architecture with multiple access methods.
 
 ![Sherpa architecture: the sherpa CLI and web browsers connect to sherpad, which drives Libvirt and Docker, keeps its own embedded database, and manages host networking and storage](overview.svg)
 
@@ -22,13 +22,14 @@ The `sherpa` client is a CLI utility that connects to the server over WebSocket 
 
 ## Providers
 
-Sherpa supports three node kinds through different virtualisation providers:
+Sherpa supports four node kinds through different virtualisation providers:
 
 | Provider | Technology | Node Kind |
 | -------- | ---------- | --------- |
 | [Virtual Machine](virtual-machine.md) | KVM/QEMU via Libvirt | Virtual Machine |
 | [Container](container.md) | Docker (Bollard API) | Container |
 | [Unikernel](unikernel.md) | Nanos and Unikraft via Libvirt | Unikernel |
+| [MicroVM](micro-vm.md) | Firecracker + `jailer` via `sherpa-fcmd` | MicroVM |
 
 ### Virtual Machines
 
@@ -41,6 +42,10 @@ Containers run on the Docker engine. Sherpa communicates with Docker via the Bol
 ### Unikernels
 
 Unikernels are single-purpose machine images that run directly on KVM/QEMU via Libvirt, similar to virtual machines but with a minimal footprint. Sherpa supports [Nanos](../nodes/unikernel/nanos.md) and [Unikraft](../nodes/unikernel/unikraft.md) unikernels.
+
+### MicroVMs
+
+MicroVMs run isolated Linux guests on KVM via Firecracker and its `jailer` sandbox, owned by the companion root daemon `sherpa-fcmd`. Each microVM boots a shared host `vmlinux` kernel with a per-node sparse `ext4` rootfs and optional `cloud-init` seed ISO. See [MicroVM](micro-vm.md).
 
 ## Database
 

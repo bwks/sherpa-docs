@@ -11,6 +11,7 @@ nav = [
     "architecture/container.md",
     "architecture/sandboxes.md",
     "architecture/unikernel.md",
+    "architecture/micro-vm.md",
     { "Networking" = [
       "architecture/networking/ip-addressing.md",
       { "Modes" = [
@@ -119,6 +120,7 @@ nav = [
       "nodes/linux/fedora-linux.md",
       "nodes/linux/flatcar-linux.md",
       "nodes/linux/flatcar-sandbox.md",
+      "nodes/linux/firecracker-kernel.md",
       "nodes/linux/kali-linux.md",
       "nodes/linux/nixos-linux.md",
       "nodes/linux/omarchy-linux.md",
