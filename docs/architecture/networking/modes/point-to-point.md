@@ -15,8 +15,8 @@ to each end of the link, forwarding ingress packets directly to the peer
 interface's egress in kernel space — bypassing the Linux bridge and network stack
 entirely.
 
-P2P eBPF links support both virtual machines and containers, including
-mixed VM-to-container links.
+P2P eBPF links support virtual machines, containers, unikernels, and Firecracker microVMs,
+including mixed links between different node kinds.
 
 Every link end is MTU 9600 on the host. A VM is told this MTU, so a virtio interface in the
 guest comes up at 9600 unless the guest's own configuration sets another.
@@ -105,7 +105,10 @@ On a container, the interface inside the container shows no carrier. On a virtua
 unikernel, the guest's virtual network card reports its link down, as `virsh domif-setlink`
 would set it; a guest that ignores the link state of its network card does not see it. The
 change is made to the running virtual machine only: one that is started again starts with its
-links up, and Sherpa takes a link down again if its peer is still down.
+links up, and Sherpa takes a link down again if its peer is still down. On a Firecracker
+[microVM](../../micro-vm.md), virtio-net does not support live host-driven link carrier
+toggling, so stopping a peer drops forwarded frames without setting `NO-CARRIER` on the
+microVM's interface.
 
 When Sherpa changes a link's state depends on what stopped or started the peer:
 

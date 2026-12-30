@@ -1,12 +1,13 @@
 # Serial Console
 
-Every virtual machine and unikernel node has a serial console, and so does a container that runs
+Every virtual machine, unikernel, and microVM node has a serial console, and so does a container that runs
 in a [sandbox](sandboxes.md): its console is the network OS CLI. `sherpa console <node>` opens it
 in your terminal. Other containers have no serial console; use `sherpa ssh`.
 
 ## How it Works
 
-libvirt binds each node's serial console to a UNIX socket on the Sherpa server:
+libvirt binds each virtual machine and unikernel serial console — and `sherpa-firecrackerd` relays each
+microVM's PTY serial console — to a UNIX socket on the Sherpa server:
 
 ```
 /opt/sherpa/run/console/<lab-id>/<node-index>.serial

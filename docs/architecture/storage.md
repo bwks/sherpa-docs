@@ -8,9 +8,13 @@ Sherpa organises files across several directories under `/opt/sherpa/`.
 /opt/sherpa/
 ├── config/
 │   └── sherpa.toml          # Server configuration
-├── images/                  # VM and unikernel disk images
+├── images/                  # VM, unikernel, and microVM base images
 ├── containers/              # Container image archives
 ├── bins/                    # Unikernel binaries
+├── firecracker/
+│   ├── disks/               # Per-node microVM rootfs copies and seed ISOs
+│   └── state/               # Persisted microVM specs (managed by sherpa-firecrackerd)
+├── jailer/                  # Active Firecracker jailer chroots (managed by sherpa-firecrackerd)
 ├── labs/                    # Per-lab runtime files
 │   └── <lab-id>/
 │       ├── certs/           # Lab CA and node certificates
@@ -34,6 +38,8 @@ Each model has a folder, and in it one folder per kind of image file:
 | ---- | ----- |
 | `/opt/sherpa/images/<model>/virtual_machine/<version>/virtioa.qcow2` | a virtual machine image |
 | `/opt/sherpa/images/<model>/unikernel/<version>/kernel.elf` or `disk.qcow2` | a [unikernel](unikernel.md#image-management) image |
+| `/opt/sherpa/images/<model>/micro_vm/<version>/rootfs.ext4` | a [microVM](micro-vm.md#image-management) rootfs image |
+| `/opt/sherpa/images/firecracker_kernel/micro_vm/<version>/vmlinux` | a [Firecracker kernel](../nodes/linux/firecracker-kernel.md) base image |
 | `/opt/sherpa/images/<model>/sandbox/<version>/virtiob.qcow2` | the [Docker store](sandboxes.md#docker-stores) of a container version that runs in a sandbox |
 | `/opt/sherpa/images/arista_eos/virtual_machine/aboot_iso/aboot.iso` | the [Aboot ISO](../nodes/arista/arista-eos.md#aboot-iso) vEOS boots from |
 | `/opt/sherpa/images/blank_disk/` | the [blank disks](../install-update/install/automated.md#blank-disks) ZTP disks are copied from |
@@ -135,6 +141,9 @@ Lab files hold node configuration and the data from your manifest, so only Sherp
 |---|---|---|---|
 | `/opt/sherpa/labs/` | `sherpa:sherpa` | `2750` | The `sherpa` user and the `sherpa` group (administrators) |
 | `/opt/sherpa/libvirt/images/` | `sherpa:kvm` | `2750` | The `sherpa` user, and QEMU, which runs in the `kvm` group |
+| `/opt/sherpa/firecracker/disks/` | `sherpa:sherpa` | `750` | The `sherpa` user, the `sherpa` group, and `sherpa-firecrackerd` (root) |
+| `/opt/sherpa/firecracker/state/` | `root:root` | `755` | Managed by `sherpa-firecrackerd` (root) |
+| `/opt/sherpa/jailer/` | `root:root` | `755` | Managed by `sherpa-firecrackerd` (root); each per-VM jail root is mode `700` |
 
 Volumes in the storage pool are created with mode `0600`. While a VM runs, libvirt hands its
 disks, ISO and Flatcar's Ignition file to the QEMU user.

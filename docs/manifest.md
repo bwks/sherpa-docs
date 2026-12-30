@@ -109,33 +109,35 @@ node.
 | [`vm`](#vm-object) | `watchdog` |
 | [`container`](#container-object) | `user`, `privileged`, `shm_size`, `commands`, `volumes`, `platform` |
 | [`unikernel`](#unikernel-object) | `cmdline` |
+| [`micro_vm`](#micro_vm-object) | `kernel`, `boot_args` |
 
 ##### Which node kinds take which settings
 
 A node's kind is its [`kind`](#kind-string), or else its model's default kind. Sherpa refuses
-a setting the node's kind does not take, and a `vm`, `container` or `unikernel` group on a node
-of another kind. The message names the node, the key and the kind, for example
+a setting the node's kind does not take, and a `vm`, `container`, `unikernel` or `micro_vm`
+group on a node of another kind. The message names the node, the key and the kind, for example
 ``Manifest - node: 'web01' sets `container`, which does not apply to virtual_machine nodes; 'ubuntu_linux' is a virtual_machine``.
 On a model that takes several kinds, the message names the kind the setting needs:
 ``Manifest - node: 'r1' sets `container`, which does not apply to virtual_machine nodes; 'arista_eos' is a virtual_machine unless the node sets `kind = "container"` ``.
 
-| Setting | Virtual machine | Container | Unikernel |
-|---|---|---|---|
-| `memory`, `cpu.count` | yes | yes (see [limits](#container-cpu-and-memory-limits)) | yes |
-| `cpu.mode`, `cpu.topology`, `cpu.pinning`, `cpu.emulator_pinning` | yes | | |
-| `numa` | yes | | |
-| `boot_disk.size` | yes | | yes |
-| `boot_disk.clone_method`, `boot_disk.cache`, `boot_disk.io`, `boot_disk.io_thread_cpus` | yes | | |
-| `interfaces.data_count` | yes | yes | yes |
-| `interfaces.queues` | yes | | |
-| `ztp`, `ssh` | yes | yes | |
-| `ready_check.port` | yes | yes | yes |
-| `ready_check.skip` | yes | yes | yes |
-| `environment_variables` | yes | yes | |
-| `text_files`, `startup_scripts`, `systemd_units` | some models, see each | | |
-| `vm` | yes | | |
-| `container` | | yes | |
-| `unikernel` | | | yes |
+| Setting | Virtual machine | Container | Unikernel | MicroVM |
+|---|---|---|---|---|
+| `memory`, `cpu.count` | yes | yes (see [limits](#container-cpu-and-memory-limits)) | yes | yes |
+| `cpu.mode`, `cpu.topology`, `cpu.pinning`, `cpu.emulator_pinning` | yes | | | |
+| `numa` | yes | | | |
+| `boot_disk.size` | yes | | yes | yes |
+| `boot_disk.clone_method`, `boot_disk.cache`, `boot_disk.io`, `boot_disk.io_thread_cpus` | yes | | | |
+| `interfaces.data_count` | yes | yes | yes | yes |
+| `interfaces.queues` | yes | | | |
+| `ztp`, `ssh` | yes | yes | | yes |
+| `ready_check.port` | yes | yes | yes | yes |
+| `ready_check.skip` | yes | yes | yes | yes |
+| `environment_variables` | yes | yes | | yes |
+| `text_files`, `startup_scripts`, `systemd_units` | some models, see each | | | `text_files`, `startup_scripts` (`cloud-init`) |
+| `vm` | yes | | | |
+| `container` | | yes | | |
+| `unikernel` | | | yes | |
+| `micro_vm` | | | | yes |
 
 `memory`, `cpu.count`, `boot_disk.size`, `interfaces.data_count` and `ready_check.port` must be
 at least 1. `sherpa validate`, `sherpa up`, `sherpa redeploy` and the server refuse 0, naming
@@ -246,8 +248,8 @@ not, before they create anything.
 
 ##### kind (string)
 
-The node's kind: `virtual_machine`, `container` or `unikernel`. It must be a kind the node's
-model takes. Without it, the node takes its model's default kind.
+The node's kind: `virtual_machine`, `container`, `unikernel` or `micro_vm`. It must be a kind
+the node's model takes. Without it, the node takes its model's default kind.
 
 ```toml
 [[nodes]]
@@ -748,6 +750,21 @@ cmdline = "/usr/bin/nginx"
 | `cmdline` | string | Kernel command line arguments, passed to QEMU via the libvirt `<cmdline>` XML element. Overrides any auto-injected command line |
 
 `cmdline` applies only to unikernels using the `direct_kernel` boot mode.
+
+##### micro_vm (object)
+
+Settings only a Firecracker [microVM](architecture/micro-vm.md) takes.
+
+```toml
+[nodes.micro_vm]
+kernel = "6.18.71"
+boot_args = "console=ttyS0 reboot=k panic=1 net.ifnames=0 quiet"
+```
+
+| Key | Type | Description |
+|---|---|---|
+| `kernel` | string | Version of the [`firecracker_kernel`](nodes/linux/firecracker-kernel.md) image to boot; overrides the guest image's setting and the server default |
+| `boot_args` | string | Kernel command line passed to Firecracker; overrides the image's setting and `[firecracker].default_boot_args`. Firecracker automatically appends `root=/dev/vda rw` |
 
 ##### Tuning a virtual machine
 
