@@ -43,10 +43,9 @@ OpenTelemetry collector that needs a token.
 
 | Path | Mode | Set by |
 |---|---|---|
-| `/opt/sherpa`, `/opt/sherpa/bin`, `/opt/sherpa/libvirt` | `755`, root's | install, update |
+| `/opt/sherpa`, `/opt/sherpa/bin`, `/opt/sherpa/libvirt`, `/opt/sherpa/firecracker`, `/opt/sherpa/firecracker/state`, `/opt/sherpa/jailer` | `755`, root's | install, update |
 | `/opt/sherpa/bin/sherpad`, `/opt/sherpa/bin/sherpa`, `/opt/sherpa/bin/sherpa-firecrackerd` | `755`, root's | install, update |
-| `/opt/sherpa/firecracker`, `/opt/sherpa/firecracker/disks` | `775`, `sherpa:sherpa` | install, update |
-| `/opt/sherpa/firecracker/state`, `/opt/sherpa/jailer` | `700`, root's | install, update |
+| `/opt/sherpa/firecracker/disks` | `750`, `sherpa:sherpa` | install, update |
 | `/opt/sherpa/config` | `750` | install, update |
 | `/opt/sherpa/config/sherpa.toml` | `600` | `sherpad init`, update |
 | `/opt/sherpa/env` | `750` | install, update |

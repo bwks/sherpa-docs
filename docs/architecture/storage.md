@@ -13,8 +13,8 @@ Sherpa organises files across several directories under `/opt/sherpa/`.
 ├── bins/                    # Unikernel binaries
 ├── firecracker/
 │   ├── disks/               # Per-node microVM rootfs copies and seed ISOs
-│   └── state/               # Persisted microVM specs (root only)
-├── jailer/                  # Active Firecracker jailer chroots (root only)
+│   └── state/               # Persisted microVM specs (managed by sherpa-firecrackerd)
+├── jailer/                  # Active Firecracker jailer chroots (managed by sherpa-firecrackerd)
 ├── labs/                    # Per-lab runtime files
 │   └── <lab-id>/
 │       ├── certs/           # Lab CA and node certificates
@@ -141,9 +141,9 @@ Lab files hold node configuration and the data from your manifest, so only Sherp
 |---|---|---|---|
 | `/opt/sherpa/labs/` | `sherpa:sherpa` | `2750` | The `sherpa` user and the `sherpa` group (administrators) |
 | `/opt/sherpa/libvirt/images/` | `sherpa:kvm` | `2750` | The `sherpa` user, and QEMU, which runs in the `kvm` group |
-| `/opt/sherpa/firecracker/disks/` | `sherpa:sherpa` | `775` | The `sherpa` user and `sherpa-firecrackerd` (root) |
-| `/opt/sherpa/firecracker/state/` | `root:root` | `700` | `sherpa-firecrackerd` (root) only |
-| `/opt/sherpa/jailer/` | `root:root` | `700` | `sherpa-firecrackerd` (root) only |
+| `/opt/sherpa/firecracker/disks/` | `sherpa:sherpa` | `750` | The `sherpa` user, the `sherpa` group, and `sherpa-firecrackerd` (root) |
+| `/opt/sherpa/firecracker/state/` | `root:root` | `755` | Managed by `sherpa-firecrackerd` (root) |
+| `/opt/sherpa/jailer/` | `root:root` | `755` | Managed by `sherpa-firecrackerd` (root); each per-VM jail root is mode `700` |
 
 Volumes in the storage pool are created with mode `0600`. While a VM runs, libvirt hands its
 disks, ISO and Flatcar's Ignition file to the QEMU user.
